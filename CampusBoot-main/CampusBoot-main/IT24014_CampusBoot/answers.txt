@@ -1,0 +1,49 @@
+CampusBoot - Reflection Questions (Part E)
+Student ID: IT24010
+
+1. What would happen to your framework if you forgot @Retention(RetentionPolicy.RUNTIME)? Why?
+
+If the annotations were left at the default RetentionPolicy.CLASS (or set to SOURCE),
+they would be stripped before or during class loading and would simply not exist in
+memory when the program runs. Every reflective call in CampusBoot - isAnnotationPresent(),
+getAnnotation(), and so on - would return false or null for all four annotations, even
+though the source code looks correct. Concretely: scan() would treat every class as
+unannotated and skip it (no beans would ever be registered), injectValues() would never
+find a @Value field, Validator.validate() would return no violations even for clearly
+invalid Students, and Router.dispatch() would return "404 Not Found" for every path
+because no @Route method would ever be visible. RUNTIME retention is required precisely
+because our engine reads annotations after compilation, while the JVM is executing.
+
+2. Map each CampusBoot annotation to its Spring Boot equivalent and name one thing real
+   Spring does that your mini-framework does not.
+
+   - @Component  -> Spring's @Component (and its specializations @Service, @Repository,
+     @Controller), which also mark a class for the container to instantiate and manage.
+   - @Value      -> Spring's @Value, which injects configuration properties (and even
+     SpEL expressions) into fields or constructor parameters.
+   - @Range      -> Bean Validation's @Min/@Max (used via @Valid in Spring), which
+     enforce numeric bounds on fields in much the same way.
+   - @Route      -> Spring MVC's @GetMapping (or the more general @RequestMapping),
+     which binds an HTTP path to a controller method.
+
+   One thing real Spring does that CampusBoot does not: dependency injection between
+   beans. Spring can automatically wire one @Component into a field or constructor of
+   another @Component (via @Autowired), resolving the whole object graph and handling
+   circular dependencies, scopes (singleton/prototype), and lifecycle callbacks
+   (@PostConstruct, @PreDestroy). CampusBoot only creates isolated beans with no-arg
+   constructors and never injects one bean into another.
+
+3. Why is setAccessible(true) both powerful and risky?
+
+   It is powerful because it lets reflective code bypass Java's normal access control
+   checks (private/protected/package-private) and read or write fields, or invoke
+   methods, that would otherwise be completely inaccessible from outside the class -
+   which is exactly what lets a generic framework like CampusBoot inject values into
+   and validate private fields it does not own, without the target classes needing to
+   expose public getters/setters. It is risky for the same reason: it breaks
+   encapsulation, so a library (or malicious code) with access to this API can mutate
+   an object's internal state in ways the class author never intended, potentially
+   violating invariants the class relies on, causing hard-to-trace bugs, or exposing
+   sensitive data. It can also be blocked or restricted by a SecurityManager or by the
+   Java Platform Module System's strong encapsulation, so code that depends on it is
+   less portable across stricter runtime environments.
