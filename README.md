@@ -7,7 +7,7 @@ CampusBoot shows that `@Component`, `@Value`, and `@GetMapping` aren't magic —
 **Student ID:** IT24014
 **Language:** Java 11+ (no external libraries)
 
-🔗 [**Click here to view the repository**](https://github.com/RaiyyanAlif/CampusBoot) <!-- TODO: replace with your real repo link -->
+🔗 [**Click here to view the repository**](https://github.com/rashsed60cyber/Custom-Annotation-Test/tree/main) <!-- TODO: replace with your real repo link -->
 
 ---
 
@@ -418,7 +418,7 @@ javac *.java
 java Main
 ```
 
-📎 [**Click here to download the full project (.zip)**](https://github.com/RaiyyanAlif/campusboot/releases/latest) <!-- TODO: replace with your real release/zip link -->
+📎 [**Click here to download the full project (.zip)**](https://github.com/rashsed60cyber/Custom-Annotation-Test/tree/main) <!-- TODO: replace with your real release/zip link -->
 
 ## 🧪 Sample Output
 
@@ -469,7 +469,7 @@ It's powerful because it lets reflective code bypass Java's access checks and re
 Student ID: `IT24014`
 Third-Year Computer Science Student
 
-🔗 [**Click here to view more of my projects**](https://github.com/RaiyyanAlif) <!-- TODO: replace with your real GitHub profile link -->
+🔗 [**Click here to view more of my projects**](https://github.com/rashsed60cyber/Custom-Annotation-Test/tree/main) <!-- TODO: replace with your real GitHub profile link -->
 
 ---
 
